@@ -27,6 +27,7 @@ import { CookieService } from './cookie.service';
 import { VerificationService } from './verification.service';
 import { Grade } from '@repo/shared-types';
 import { Gender } from '@repo/shared-types';
+import { Cron, CronExpression } from '@nestjs/schedule';
 
 @Injectable()
 export class AuthService {
@@ -275,5 +276,10 @@ export class AuthService {
     if (!user) throw new NotFoundException('User not found');
 
     return user;
+  }
+
+  @Cron(CronExpression.EVERY_HOUR) // runs every hour cleaning up expired unverified accounts that are 1 day old
+  async removeUnverifiedAccounts() {
+    await this.userRepository.deleteAllExpiredUnverifiedUsers();
   }
 }
