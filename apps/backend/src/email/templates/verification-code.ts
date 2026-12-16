@@ -55,7 +55,7 @@ export const VERIFICATION_CODE_TEMPLATE = `
                     line-height: 22px;
                     margin: 0 0 24px;
                     ">
-                    Follow this code to verify your email address.
+                    Copy this code to verify your email address.
                     </p>
 
                     <div style="
