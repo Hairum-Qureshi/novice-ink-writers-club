@@ -9,6 +9,8 @@ async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
   const configService = app.get(ConfigService);
 
+  app.set('trust proxy', 1);
+
   app.use(cookieParser());
   app.useGlobalPipes(new StandardSchemaValidationPipe());
 
