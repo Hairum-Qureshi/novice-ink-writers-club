@@ -1,9 +1,21 @@
 import { z } from "zod";
 
+const nameSchema = z
+	.string()
+	.trim()
+	.min(1, "Name cannot be blank")
+	.max(40, "Name cannot exceed 40 characters")
+	.regex(/^[a-zA-ZáéíóúüñÁÉÍÓÚÜÑ\s'-]+$/, {
+		message: "Please enter text in either English or Spanish"
+	})
+	.refine(val => !/\p{Extended_Pictographic}/u.test(val), {
+		message: "Emojis are not allowed"
+	});
+
 export const signUpSchema = z
 	.object({
-		firstName: z.string().min(1, "First name is required"),
-		lastName: z.string().min(1, "Last name is required"),
+		firstName: nameSchema,
+		lastName: nameSchema,
 		email: z.email("Invalid email address").toLowerCase(),
 		password: z.string().min(8, "Password must be at least 8 characters long"),
 		confirmPassword: z
