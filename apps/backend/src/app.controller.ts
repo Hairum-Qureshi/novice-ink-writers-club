@@ -7,14 +7,14 @@ export class AppController {
   constructor(private readonly appService: AppService) {}
 
   @Get()
-  getHello(@Req() req: Request): void {
-    console.log({
+  getHello(@Req() req: Request) {
+    return {
       ip: req.ip,
       ips: req.ips,
       remoteAddress: req.socket.remoteAddress,
       forwardedFor: req.headers['x-forwarded-for'],
       cfConnectingIp: req.headers['cf-connecting-ip'],
       trueClientIp: req.headers['true-client-ip'],
-    });
+    };
   }
 }
