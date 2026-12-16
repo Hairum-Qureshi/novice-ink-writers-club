@@ -28,7 +28,9 @@ import type {
 } from '@repo/shared-types';
 import { AuthGuard } from '@nestjs/passport';
 import { CurrentUser } from '../decorators/currentUser.decorator';
+import { SkipThrottle, Throttle } from '@nestjs/throttler';
 
+@Throttle({ default: { limit: 5, ttl: 900000 } }) // Limit to 5 requests per 15 minutes (900000 ms)
 @Controller('auth')
 export class AuthController {
   constructor(
@@ -66,6 +68,7 @@ export class AuthController {
     return this.authService.signOut(response, sessionId, user['sub'] as string);
   }
 
+  @SkipThrottle()
   @UseGuards(AuthGuard('jwt-refresh'))
   @Post('refresh')
   @HttpCode(HttpStatus.OK)
