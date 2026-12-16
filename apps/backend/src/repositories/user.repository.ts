@@ -112,7 +112,7 @@ export class UserRepository {
   async deleteAllExpiredUnverifiedUsers() {
     const cutoff = new Date(Date.now() - 24 * 60 * 60 * 1000); // 1 day old accounts from now
 
-    return await this.db
+    await this.db
       .delete(usersTable)
       .where(
         and(
@@ -122,5 +122,9 @@ export class UserRepository {
         ),
       )
       .returning({ id: usersTable.id });
+
+    await this.cacheManager.del('users:all');
+
+    return;
   }
 }
