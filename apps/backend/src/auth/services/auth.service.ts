@@ -65,8 +65,6 @@ export class AuthService {
   async signUp(signUpFormDto: SignUpFormDataDto) {
     const { firstName, lastName, email, password } = signUpFormDto;
 
-    [firstName, lastName, email].forEach((field) => this.verifyField(field));
-
     if (await this.userRepository.findUserByEmail(email)) {
       throw new HttpException(
         'User with this email already exists',
