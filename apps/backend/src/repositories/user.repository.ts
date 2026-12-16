@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import * as postgresDb from '../providers/postgres-db';
 import { usersTable } from '../schema';
-import { eq } from 'drizzle-orm';
+import { and, eq, lte } from 'drizzle-orm';
 import { User, SafeUser, Grade, Gender } from '@repo/shared-types';
 import { CACHE_MANAGER } from '@nestjs/cache-manager';
 import type { Cache } from 'cache-manager';
@@ -107,5 +107,20 @@ export class UserRepository {
 
     await this.invalidateUserCaches(id);
     return user;
+  }
+
+  async deleteAllExpiredUnverifiedUsers() {
+    const cutoff = new Date(Date.now() - 24 * 60 * 60 * 1000); // 1 day old accounts from now
+
+    return await this.db
+      .delete(usersTable)
+      .where(
+        and(
+          eq(usersTable.isVerified, false),
+          eq(usersTable.isLegacyMember, false),
+          lte(usersTable.createdAt, cutoff),
+        ),
+      )
+      .returning({ id: usersTable.id });
   }
 }
