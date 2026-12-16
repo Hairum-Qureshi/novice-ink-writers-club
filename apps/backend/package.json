@@ -44,7 +44,6 @@
     "cacheable": "^2.5.0",
     "cookie-parser": "^1.4.7",
     "drizzle-orm": "^0.45.2",
-    "emoji-regex": "^8.0.0",
     "multer": "^2.5.0",
     "nanoid": "^3.3.11",
     "passport": "^0.7.0",
