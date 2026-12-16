@@ -21,11 +21,14 @@ import { CurrentUser } from '../decorators/currentUser.decorator';
 import type { UserSettingsFormData as UserSettingsFormDto } from '@repo/shared-types';
 import { userSettingsSchema } from '@repo/shared-types';
 import { LegacyProfileGuard } from '../guards/legacy-profile.guard';
+import { SkipThrottle, Throttle } from '@nestjs/throttler';
 
+@Throttle({ default: { limit: 5, ttl: 900000 } }) // Limit to 5 requests per 15 minutes (900000 ms)
 @Controller('users')
 export class UsersController {
   constructor(private readonly usersService: UsersService) {}
 
+  @SkipThrottle()
   @UseGuards(AuthGuard('jwt'))
   @Get('all')
   @HttpCode(HttpStatus.OK)
@@ -33,6 +36,7 @@ export class UsersController {
     return this.usersService.getAllUsers();
   }
 
+  @SkipThrottle()
   @UseGuards(AuthGuard('jwt'))
   @Get(':id')
   @HttpCode(HttpStatus.OK)
