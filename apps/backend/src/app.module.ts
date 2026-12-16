@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { ThrottlerModule } from '@nestjs/throttler';
 import { ConfigModule } from '@nestjs/config';
 import { ScheduleModule } from '@nestjs/schedule';
 import { AppController } from './app.controller';
@@ -23,6 +24,14 @@ import { CommentsModule } from './comments/comments.module';
     GenresModule,
     CommentsModule,
     ScheduleModule.forRoot(),
+    ThrottlerModule.forRoot({
+      throttlers: [
+        {
+          ttl: 60000, // 1 minute in milliseconds
+          limit: 100, // Maximum number of requests within the TTL (100)
+        },
+      ],
+    }),
   ],
   controllers: [AppController],
   providers: [AppService],
