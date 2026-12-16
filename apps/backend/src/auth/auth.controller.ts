@@ -122,6 +122,7 @@ export class AuthController {
     return this.authService.resetPassword(passwordResetDto, token);
   }
 
+  @SkipThrottle()
   @UseGuards(AuthGuard('jwt'))
   @Get('current-user')
   getCurrentUser(@CurrentUser('sub') userId: string) {
