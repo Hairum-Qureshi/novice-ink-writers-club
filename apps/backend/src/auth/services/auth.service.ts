@@ -6,6 +6,7 @@ import {
   ForbiddenException,
   NotFoundException,
 } from '@nestjs/common';
+import emojiRegex from 'emoji-regex';
 import { ConfigService } from '@nestjs/config';
 import type { Response } from 'express';
 import type { Cache } from 'cache-manager';
@@ -41,8 +42,30 @@ export class AuthService {
     private configService: ConfigService,
   ) {}
 
+  private verifyField(field: string) {
+    if (!field || field.trim() === '')
+      throw new HttpException('Field cannot be blank', HttpStatus.BAD_REQUEST);
+
+    const regex = emojiRegex();
+    if (regex.test(field))
+      throw new HttpException(
+        'Field cannot contain emojis',
+        HttpStatus.BAD_REQUEST,
+      );
+
+    const englishSpanishRegex = /^[a-zA-ZáéíóúüñÁÉÍÓÚÜÑ\s'-]+$/;
+
+    if (!englishSpanishRegex.test(field))
+      throw new HttpException(
+        'Please enter text in either English or Spanish',
+        HttpStatus.BAD_REQUEST,
+      );
+  }
+
   async signUp(signUpFormDto: SignUpFormDataDto) {
     const { firstName, lastName, email, password } = signUpFormDto;
+
+    [firstName, lastName, email].forEach((field) => this.verifyField(field));
 
     if (await this.userRepository.findUserByEmail(email)) {
       throw new HttpException(
