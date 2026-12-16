@@ -5,11 +5,11 @@ const nameSchema = z
 	.trim()
 	.min(1, "Name cannot be blank")
 	.max(40, "Name cannot exceed 40 characters")
-	.regex(/^[a-zA-ZáéíóúüñÁÉÍÓÚÜÑ\s'-]+$/, {
-		message: "Please enter text in either English or Spanish"
-	})
 	.refine(val => !/\p{Extended_Pictographic}/u.test(val), {
 		message: "Emojis are not allowed"
+	})
+	.regex(/^[a-zA-ZáéíóúüñÁÉÍÓÚÜÑ\s'-]+$/, {
+		message: "Please enter text in either English or Spanish"
 	});
 
 export const signUpSchema = z
