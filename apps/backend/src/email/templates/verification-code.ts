@@ -84,6 +84,14 @@ export const VERIFICATION_CODE_TEMPLATE = `
                     line-height: 22px;
                     margin: 0 0 24px;
                     ">
+                    If you don't verify your account within 24 hours of signing up, your account will be deleted.
+                    </p>
+
+                    <p style="
+                    font-size: 14px;
+                    line-height: 22px;
+                    margin: 0 0 24px;
+                    ">
                     If you didn't request this email, you can safely ignore it.
                     </p>
 
