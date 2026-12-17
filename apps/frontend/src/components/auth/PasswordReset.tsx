@@ -5,6 +5,7 @@ import { useState } from "react";
 export default function PasswordReset() {
 	const { forgotPassword } = useAuth();
 	const [email, setEmail] = useState("");
+	const [emailError, setEmailError] = useState("");
 
 	return (
 		<form
@@ -13,9 +14,10 @@ export default function PasswordReset() {
 				e.preventDefault();
 
 				if (!email) {
-					alert("Email is required");
+					setEmailError("Email is required");
 					return;
 				}
+				setEmailError("");
 				forgotPassword.mutate(email);
 			}}
 		>
@@ -36,16 +38,24 @@ export default function PasswordReset() {
 					</p>
 				</div>
 				<div className="flex flex-col mt-5">
-					<label htmlFor="email" className="text-sm mb-2 text-slate-800">
+					<label htmlFor="email" className={`text-sm ${!emailError && "mb-2"} text-slate-800`}>
 						Email <span className="ml-1 text-red-600">*</span>
 					</label>
+					{emailError && (
+						<p role="alert" className="text-red-600 text-sm mb-2">
+							{emailError}
+						</p>
+					)}
 					<input
 						type="email"
 						id="email"
 						name="email"
-						className="px-2 py-2.5 rounded-md border border-gray-400"
+						className={`px-2 py-2.5 rounded-md border border-gray-400 ${emailError && "border-red-600"}`}
 						value={email}
-						onChange={e => setEmail(e.target.value)}
+						onChange={e => {
+							setEmail(e.target.value);
+							if (emailError) setEmailError("");
+						}}
 					/>
 				</div>
 			</div>
