@@ -74,8 +74,11 @@ export class UserRepository {
     return result;
   }
 
-  async updateUser(id: string, updateData: Partial<User>): Promise<SafeUser> {
-    const [user]: SafeUser[] = await this.db
+ async updateUser(id: string, updateData: Partial<User>): Promise<SafeUser> {
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const { password, ...nonPasswordColumns } = getTableColumns(usersTable);
+
+    const [user] = await this.db
       .update(usersTable)
       .set({
         firstName: updateData.firstName,
@@ -93,17 +96,20 @@ export class UserRepository {
         updatedAt: new Date(),
       })
       .where(eq(usersTable.id, id))
-      .returning();
+      .returning(nonPasswordColumns);
 
     await this.invalidateUserCaches(id);
     return user;
   }
 
-  async deleteUser(id: string) {
-    const [user]: SafeUser[] = await this.db
+  async deleteUser(id: string): Promise<SafeUser> {
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const { password, ...nonPasswordColumns } = getTableColumns(usersTable);
+
+    const [user] = await this.db
       .delete(usersTable)
       .where(eq(usersTable.id, id))
-      .returning();
+      .returning(nonPasswordColumns);
 
     await this.invalidateUserCaches(id);
     return user;
