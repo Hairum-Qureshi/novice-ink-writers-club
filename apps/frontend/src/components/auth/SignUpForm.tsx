@@ -142,16 +142,19 @@ export default function SignUpForm() {
 			</button>
 			{signUp.isError && (
 				<p role="alert" className="text-center text-sm text-red-600">
-					{getAuthErrorMessage(signUp.error, "Unable to sign up. Please try again.")}
+					{getAuthErrorMessage(
+						signUp.error,
+						"Unable to sign up. Please try again."
+					)}
 				</p>
 			)}
 			<p className="text-center mt-2 text-sm text-slate-600 lg:mb-0 mb-10">
 				By signing up, you agree to our{" "}
-				<Link to="/terms" className="text-blue-800">
+				<Link to="/terms-of-service" className="text-blue-800">
 					Terms of Service
 				</Link>{" "}
 				and{" "}
-				<Link to="/privacy" className="text-blue-800">
+				<Link to="/privacy-policy" className="text-blue-800">
 					Privacy Policy
 				</Link>
 				.
