@@ -14,6 +14,8 @@ import Genre from "../pages/Genre";
 import Read from "../pages/Read";
 import AuthGuard from "./middleware/AuthGuard";
 import Magazines from "../pages/Magazines";
+import TermsOfService from "../pages/TermsOfService";
+import PrivacyPolicy from "../pages/PrivacyPolicy";
 import "../css/index.css";
 
 export default function App() {
@@ -29,6 +31,8 @@ export default function App() {
 				<Routes>
 					<Route element={<MainLayout />}>
 						<Route path="/" element={<Home />} />
+						<Route path="/terms-of-service" element={<TermsOfService />} />
+						<Route path="/privacy-policy" element={<PrivacyPolicy />} />
 						<Route path="/sign-in" element={<Auth />} />
 						<Route path="/sign-up" element={<Auth />} />
 						<Route path="/verify-email" element={<Auth />} />
